@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products List</title>
+  <script src="../sweetalert.js"></script>
+  <script src="../tailwind.js"></script>
+</head>
+<body class="bg-gradient-to-r from-orange-500 to-red-600 min-h-screen flex flex-col items-center p-8 text-white">
+  <!-- Form Section -->
+  <form class="w-full max-w-lg bg-white text-gray-900 border border-gray-200 rounded-2xl shadow-xl p-8 mb-12">
+    <h2 class="text-2xl font-bold text-center text-orange-600 mb-6 uppercase tracking-wider">Add / Edit Product</h2>
+
+    <div class="mb-5">
+      <label for="input_name" class="block mb-2 text-sm font-medium">Product Name</label>
+      <input type="text" id="input_name" class="w-full p-3 border border-gray-300 rounded-lg bg-gray-50 text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-orange-500" placeholder="Enter product name">
+    </div>
+
+    <div class="mb-5">
+      <label for="input_category" class="block mb-2 text-sm font-medium">Category</label>
+      <select id="input_category" class="w-full p-3 border border-gray-300 rounded-lg bg-gray-50 text-gray-900 focus:ring-2 focus:ring-orange-500">
+        <option value="drink">Drink</option>
+        <option value="food">Food</option>
+        <option value="water">Water</option>
+      </select>
+    </div>
+
+    <div class="mb-5">
+      <label for="input_price" class="block mb-2 text-sm font-medium">Price ($)</label>
+      <input id="input_price" type="number" class="w-full p-3 border border-gray-300 rounded-lg bg-gray-50 text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-orange-500" placeholder="Enter price">
+    </div>
+
+    <div class="mb-5">
+      <label for="input_profile" class="block mb-2 text-sm font-medium">Profile Image URL</label>
+      <input type="text" id="input_profile" class="w-full p-3 border border-gray-300 rounded-lg bg-gray-50 text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-orange-500" placeholder="Enter image URL">
+    </div>
+
+    <button type="button" onclick="addValue()" class="w-full bg-orange-600 text-white py-3 rounded-lg font-semibold hover:bg-orange-700 transition">Save Product</button>
+  </form>
+
+  <!-- Product List Section -->
+  <div class="w-full max-w-5xl bg-white text-gray-900 rounded-2xl shadow-xl overflow-hidden">
+    <div class="flex items-center justify-between font-semibold text-white bg-orange-600 px-4 py-3">
+      <div class="w-8">#</div>
+      <div class="w-32">Name</div>
+      <div class="w-32">Category</div>
+      <div class="w-20">Price</div>
+      <div class="w-16">Profile</div>
+      <div class="w-48 text-center">Actions</div>
+    </div>
+    <ul id="main_list" class="divide-y divide-gray-200"></ul>
+  </div>
+
+  <script>
+    let product_array = []
+    const input_name = document.getElementById('input_name')
+    const input_category = document.getElementById('input_category')
+    const input_price = document.getElementById('input_price')
+    const input_profile = document.getElementById('input_profile')
+    const main_list = document.getElementById('main_list')
+
+    function addValue(){
+      let obj = {
+        name: input_name.value,
+        category: input_category.value,
+        price: input_price.value,
+        profile: input_profile.value
+      }
+      product_array.push(obj)
+      renderLi()
+      input_name.value = ''
+      input_price.value = ''
+      input_profile.value = ''
+    }
+
+    function deleteValue(index){
+      product_array.splice(index,1)
+      renderLi()
+    }
+
+    function editValue(index){
+      let obj = product_array[index]
+      input_name.value = obj.name
+      input_category.value = obj.category
+      input_price.value = obj.price
+      input_profile.value = obj.profile
+      deleteValue(index)
+    }
+
+    function renderLi(){
+      main_list.innerHTML = ''
+      product_array.forEach(function(item, index){
+        let new_li = document.createElement('li')
+        new_li.innerHTML =`
+          <div class="flex items-center justify-between text-sm px-4 py-3">
+              <div class="w-8">${index + 1}.</div>
+              <div class="w-32">${item.name}</div>
+              <div class="w-32">${item.category}</div>
+              <div class="w-20">${item.price}$</div>
+              <div class="w-16">
+                  <img src="${item.profile}" alt="" class="w-12 h-12 rounded-full"/>
+              </div>
+              <div class="flex gap-3 w-48 justify-center">
+                  <button class="text-white bg-green-600 hover:bg-green-700 px-4 py-2 rounded-lg text-sm font-medium" 
+                      onclick="editValue(${index})" type="button">Edit</button>
+                  <button class="text-white bg-red-600 hover:bg-red-700 px-4 py-2 rounded-lg text-sm font-medium" 
+                      onclick="deleteValue(${index})" type="button">Delete</button>
+              </div>
+          </div>
+        `
+        main_list.appendChild(new_li)
+      })
+    }
+  </script>
+</body>
+</html>
